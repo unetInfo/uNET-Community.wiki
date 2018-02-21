@@ -42,7 +42,9 @@ If you're making clones of snapshots, make sure the master image has its Network
 
 We recommend installing the latest "Guest Additions" provided by VirtualBox, and then within the VirtualBox "Devices" menu, choosing the "Bidirectional" option under "Shared Clipboards".  This will allow you to copy commands from this installation wiki and then paste them (Shift+Ctrl+V) into the VirtualBox Terminal window for execution.
 
-Prior to installing uNET, we recommend the following optional steps to make the environment consistent with the ones here in the lab:
+## Cosmetics
+
+Prior to installing uNET, we recommend the following optional cosmetic steps to make the environment consistent with the ones here in the lab:
 
 
 Change the hostname (usually defaults to "template") to match your uNET name in two files:
