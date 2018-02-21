@@ -105,7 +105,7 @@ Of course, there's not much you can do with only a single uNET node, so we sugge
 _unetdrive_ is the main testing application.
 
 ```
-sudo unetdrive -h
+unetdrive -h
 Usage: unetdrive [options] <server-address>
 Options: -[s:w:p:m:i:e:t:hvb]
   -s, --size <arg>     
