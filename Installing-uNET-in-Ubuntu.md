@@ -1,6 +1,5 @@
 ###### This has been tested on 14.04LTS, 16.04LTS, and 17.04 Ubuntu.   17.04 is wobbly (even without the uNET extension) so 16.04LTS is the recommended host os.
 
-***
 This release supports:
 
 * uNet entities and protocol as defined in the whitepaper "uNET: An Autonomous Network Architecture and Protocol For Modern Networks" version 19.
@@ -248,17 +247,6 @@ Opens up a new terminal window that displays the live output of the debugging co
 
 ***
 
-## Updates
-
-Periodically the uNET team will issue updates to the lab software or the kernel itself.  At each system boot, uNET checks for these updates.   The lab software will update itself, but if there's a change to the kernel extension, you'll be asked to manually update the kernel with:
-
-```
-sudo unet-install-kernel
-sudo reboot
-```
-
-Note that when running from VMs (such as VirtualBox), you need to explicitly reboot to have the update checking performed.   Loading from a snapshot won't do this.
-
 
 
 ## uNet IP bridging
@@ -311,7 +299,7 @@ PING 10.11.0.1 (10.11.0.1): 56 data bytes
 round-trip min/avg/max = 68.493/68.493/68.493 ms
 ```
 
-## configfs options
+## Configfs options
 
 Configuration for unet is performed via the configfs filesystem.
 
@@ -370,3 +358,13 @@ Valid configuration options of the app entry are:
 
 All other not listed attributes are for debugging purposes only and may be removed at any time.
 
+## Updates
+
+Periodically the uNET team will issue updates to the lab software or the kernel itself.  At each system boot, uNET checks for these updates.   The lab software will update itself, but if there's a change to the kernel extension, you'll be asked to manually update the kernel with:
+
+```
+sudo unet-install-kernel
+sudo reboot
+```
+
+Note that when running from VMs (such as VirtualBox), you need to explicitly reboot to have the update checking performed.   Loading from a snapshot won't do this.
