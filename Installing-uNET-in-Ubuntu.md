@@ -14,7 +14,6 @@ This release supports:
 * Userspace AF_UNET socket supported for direct uNet communication.
 * Extensive debugging facilities, selected on runtime.
 
-***
 
 ## Acquire a uNET Address
 
