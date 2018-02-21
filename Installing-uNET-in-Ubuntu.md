@@ -1,20 +1,5 @@
 ###### This has been tested on 14.04LTS, 16.04LTS, and 17.04 Ubuntu.   17.04 is wobbly (even without the uNET extension) so 16.04LTS is the recommended host os.
 
-This release supports:
-
-* uNet entities and protocol as defined in the whitepaper "uNET: An Autonomous Network Architecture and Protocol For Modern Networks" version 19.
-* Number of local and remote entities is only limited by available memory.
-* Ethernet media type with a uNet specific protocol type.
-* X.509 public key certificates and pcks8 private key format used.
-* Certificate validation against trust chain.
-* Encryption per link supported, AES + GCM for data transfer.
-* Fragmentation per hop when packet size exceeds MTU.
-* Configuration via file based configfs interface and netlink socket interface for IP bridging configuration.
-* Inspection of system state via file based sysfs attributes
-* Userspace AF_UNET socket supported for direct uNet communication.
-* Extensive debugging facilities, selected on runtime.
-
-
 ## Acquire a uNET Address
 
 First, you should request a new uNET address from Andy (andy@unet.technology).  It will likely be of the form:  _uNET-LAB.DTLA-somename_.  If you're eager to play around, you can use one of our generic lab names:
@@ -26,8 +11,7 @@ First, you should request a new uNET address from Andy (andy@unet.technology).  
 
 Since these names are provisioned to multiple entities, however, be careful not to duplicate them within your testing environment, and don't use them in an environment with connection to the open internet.  
 
-For organized deployments of larger numbers of nodes, refer to this document: 
-[Entity Names](https://github.com/unetInfo/uNET-Linux-Lab/wiki/Entity-Names)
+This document [Entity Names](https://github.com/unetInfo/uNET-Linux-Lab/wiki/Entity-Names) has a list of pre-configured entities.  Please review it and follow those directions to get started.  For larger entities or for situations where you will be interacting with other groups please contact Andy (andy@unet.technology) for a formally assigned name.
 
 
 ## Virtual Box Settings
@@ -36,16 +20,37 @@ If you're installing onto a Virtual Box VM, create and launch a new VM in the us
 
 uNET itself has a very small footprint, but Ubuntu is a giant resource hog so we suggest configuring your VM to use 8gig of RAM and 20gig of disk space. 
 
-Launch the VM.   Under the _Machine->Settings->Network_ menu, choose "_Network-Bridged Adapter_". This will allow you to launch multiple VMs and they'll share this virtual bridge. 
+Once Linux is installed you're ready to configure and launch the VM.   First, configure the network to enable multiple VMs within a single computer to communicate using uNET.  Under the _Machine->Settings->Network_ menu, choose "_Network-Bridged Adapter_".
 
-If you're making clones of snapshots, make sure the master image has its Network set to the default setting _Nat_.  Also choose the option to reinitialize the MAC Address of all network cards.
+If you're making clones of snapshots, make sure the master image has its Network set to the default setting _Nat_.  Also choose the option to reinitialize the MAC Address of all network cards and perform a full clone.
 
 We recommend installing the latest "Guest Additions" provided by VirtualBox, and then within the VirtualBox "Devices" menu, choosing the "Bidirectional" option under "Shared Clipboards".  This will allow you to copy commands from this installation wiki and then paste them (Shift+Ctrl+V) into the VirtualBox Terminal window for execution.
 
-## Cosmetics
+The Linux installation into the VM will take several minutes.  While that is occurring read through the rest of this document.
 
-Prior to installing uNET, we recommend the following optional cosmetic steps to make the environment consistent with the ones here in the lab:
+## uNET Pre-Configuration
 
+Prior to installing uNET, we recommend the following optional steps to make the environment consistent with the ones here in the lab:
+
+***
+
+Remove an annoying 'Load Kernel Module Failed' console message by editting the file below, and commenting out the 3 lines at the bottom of the file.
+
+```
+sudo vi /etc/modules-loaded.d/cups-filters.conf
+```
+
+The file should look like this:
+
+```
+# Parallel printer driver modules loading for cups
+# LOAD_LP_MODULE was 'yes' in /etc/default/cups
+#lp
+#ppdev
+#parport_pc
+```
+
+***
 
 Change the hostname (usually defaults to "template") to match your uNET name in two files:
 
@@ -62,7 +67,7 @@ Customize the tty prompt:
 sudo vi /etc/bash.bashrc
 ```
 
-by adding the line:
+and add the line:
 
 ```
 unet-status -v
@@ -70,8 +75,18 @@ unet-status -v
 
 to the bottom of the file.
 
-## Install the Linux kernel extension
+***
 
+## Install the uNET kernel extension for Linux
+
+Change the working directory to be where the uNET installation files will be saved.  For example
+
+```
+mkdir uNET
+cd uNET
+```
+
+Pull down the uNET installation files.
 ```
 wget tomandandy.com/unet-install.sh
 chmod a+x unet-install.sh
@@ -105,7 +120,7 @@ Of course, there's not much you can do with only a single uNET node, so we sugge
 _unetdrive_ is the main testing application.
 
 ```
-unetdrive -h
+sudo unetdrive -h
 Usage: unetdrive [options] <server-address>
 Options: -[s:w:p:m:i:e:t:hvb]
   -s, --size <arg>     
@@ -169,7 +184,7 @@ will display status information about all visible uNET nodes, and their topology
         
     
 
-You can also use unetdrive to test pushing data over the uNET network using standard linux sockets. See the helloworld  project (https://github.com/andymilburn/unet-helloworld) for some example code if you're interested in writing your own user space applications that use uNET).
+You can also use unetdrive to test pushing data over the uNET network using standard linux sockets.   (See the helloworld project for some example code if you're interested in writing your own user space applications that use uNET).
 
 If you launch:
 
@@ -226,8 +241,6 @@ Opens up a new terminal window that displays the live output of the debugging co
 
 
 ***
-
-
 
 ## uNet IP bridging
 
