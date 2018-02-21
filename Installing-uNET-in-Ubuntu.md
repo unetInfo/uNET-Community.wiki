@@ -169,7 +169,7 @@ will display status information about all visible uNET nodes, and their topology
         
     
 
-You can also use unetdrive to test pushing data over the uNET network using standard linux sockets.   (See the helloworld project for some example code if you're interested in writing your own user space applications that use uNET).
+You can also use unetdrive to test pushing data over the uNET network using standard linux sockets. See the helloworld  project (https://github.com/andymilburn/unet-helloworld) for some example code if you're interested in writing your own user space applications that use uNET).
 
 If you launch:
 
