@@ -44,9 +44,8 @@ We recommend installing the latest "Guest Additions" provided by VirtualBox, and
 
 Prior to installing uNET, we recommend the following optional steps to make the environment consistent with the ones here in the lab:
 
-***
 
-Remove an annoying 'Load Kernel Module Failed' console message by editting the file below, and commenting out the 3 lines at the bottom of the file.
+* Remove an annoying 'Load Kernel Module Failed' console message by editting the file below, and commenting out the 3 lines at the bottom of the file.
 
 ```
 sudo vi /etc/modules-loaded.d/cups-filters.conf
@@ -64,7 +63,7 @@ The file should look like this:
 
 ***
 
-Change the hostname (usually defaults to "template") to match your uNET name in two files:
+* Change the hostname (usually defaults to "template") to match your uNET name in two files:
 
 ```
 sudo vi /etc/hosts
