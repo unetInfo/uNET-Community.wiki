@@ -1,5 +1,22 @@
 ###### This has been tested on 14.04LTS, 16.04LTS, and 17.04 Ubuntu.   17.04 is wobbly (even without the uNET extension) so 16.04LTS is the recommended host os.
 
+***
+This release supports:
+
+* uNet entities and protocol as defined in the whitepaper "uNET: An Autonomous Network Architecture and Protocol For Modern Networks" version 19.
+* Number of local and remote entities is only limited by available memory.
+* Ethernet media type with a uNet specific protocol type.
+* X.509 public key certificates and pcks8 private key format used.
+* Certificate validation against trust chain.
+* Encryption per link supported, AES + GCM for data transfer.
+* Fragmentation per hop when packet size exceeds MTU.
+* Configuration via file based configfs interface and netlink socket interface for IP bridging configuration.
+* Inspection of system state via file based sysfs attributes
+* Userspace AF_UNET socket supported for direct uNet communication.
+* Extensive debugging facilities, selected on runtime.
+
+***
+
 ## Acquire a uNET Address
 
 First, you should request a new uNET address from Andy (andy@unet.technology).  It will likely be of the form:  _uNET-LAB.DTLA-somename_.  If you're eager to play around, you can use one of our generic lab names:
@@ -241,3 +258,115 @@ sudo reboot
 ```
 
 Note that when running from VMs (such as VirtualBox), you need to explicitly reboot to have the update checking performed.   Loading from a snapshot won't do this.
+
+
+
+## uNet IP bridging
+
+It is possible to configure a point to point IP link over unet. This requires a [unet enabled iproute2](https://github.com/pantoniou/iproute2/tree/unet)
+
+On instance #1 issue:
+
+```
+root@qemux86-64-john:~# ip link add name unet0 type unet local-entity 0.123456 remote-entity 1.abcdef0
+root@qemux86-64-john:~# ip link set dev unet0 up
+root@qemux86-64-john:~# ip route add 10.10.0.0/16 dev unet0
+root@qemux86-64-john:~# ip address add 10.11.0.1/16 dev eth0
+```
+
+This creates a tunneling unet0 interface, installs a route at it (10.10.0.0/16) which also adding an alias address (10.11.0.1/16) on eth0.
+
+On instance #2 issue:
+
+```
+root@qemux86-64-alice:~# ip link add name unet0 type unet local-entity 1.abcdef0 remote-entity 0.123456
+root@qemux86-64-alice:~# ip link set dev unet0 up
+root@qemux86-64-alice:~# ip route add 10.11.0.0/16 dev unet0
+root@qemux86-64-alice:~# ip address add 10.10.0.1/16 dev eth0
+```
+
+This creates a tunneling unet0 interface, installs a route at it (10.11.0.0/16) which also adding an alias address (10.10.0.1/16) on eth0.
+
+We can now ping the IP address of the other end; on instance #1.
+
+```
+root@qemux86-64-john:~# ping -c 1 10.10.0.1
+PING 10.10.0.1 (10.10.0.1): 56 data bytes
+64 bytes from 10.10.0.1: seq=0 ttl=64 time=78.127 ms
+
+--- 10.10.0.1 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 78.127/78.127/78.127 ms
+```
+
+While on instance #2
+
+```
+root@qemux86-64-alice:~# ping -c 1 10.11.0.1
+PING 10.11.0.1 (10.11.0.1): 56 data bytes
+64 bytes from 10.11.0.1: seq=0 ttl=64 time=68.493 ms
+
+--- 10.11.0.1 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 68.493/68.493/68.493 ms
+```
+
+## configfs options
+
+Configuration for unet is performed via the configfs filesystem.
+
+The root unet configuration directory is `/config/unet` and the available configuration options are:
+
+Timeouts
+
+* `apca_timeout` Number of milliseconds to wait collecting APCA replies before moving to register. Default value is 500ms.
+* `apcr_max_timeout` Maximum timeout for exponential backoff of APCR messages. Default value is 250ms.
+* `apcr_min_timeout` Minimum timeout for exponential backoff of APCR messages. Default value is 30000ms (30 sec).
+* `child_idle_timeout` Period of inactivity until a child is moved to non-connected state. Default value is 30000ms (30 sec).
+* `housekeeping_timeout` Period of housekeeping activity. Smaller values increase CPU time but increase fidelity. Default value is 1000ms (1 sec).
+* `keepalive_period` Period after which we request a keepalive. Default value is 1000ms (1 sec).
+* `register_timeout` Period after which we resend a register request. Default value is 500ms.
+* `reject_backoff` Period of time we honor a previous register reject. Default value is 30000ms (30 sec).
+
+Counters
+
+* `keepalive_max` Number of keepalives sent before declaring peer is unreachable. Default value is 3.
+* `register_retries` Number of retries when sending a register message. Default value is 3.
+
+Boolean switches
+
+* `children_count_policy` If true, top bits of score is 32-log2(children-count). Default value is true.
+* `random_score_policy` If true, the lower 32 bits of score is randomly generated. If false it's a hash of the address of the sender. Default value is false.
+* `strict_hierarchical_routing` If true only communicate which attached peers (parent and children). If false any visible entity may be directly accessed. Default is true. Note that encryption requires this to be true.
+* `force_relay_da_upstream` If true forward DAs even from known originators. Default is false.
+* `force_relay_rfdr_upstream` If true forward RFDRs even from known originators. Default is false.
+* `only_forward_from_valid_senders` If true, only forward from valid senders. Default is true.
+* `relay_disconnect_announce_upstream` If true, forward all DAs upstream. Default is false.
+* `try_reconnect_to_children` If true, send reconnect to all children when entity is registered. Default is true.
+
+Trust certicates
+* `trust_chain` The trust chain of the host. Default is empty.
+
+Entities are created by issuing mkdir in the `entities/` directory.
+
+Valid configuration options of the entity are:
+
+* `id` binary override for id. Default is generated by parsing the name of the directory.
+* `prefix` binary override for prefix. Default is generated by parsing the name of the directory.
+* `can_be_router` If true entity advertises self as router. Default is true.
+* `dev_class` Class of the entity, by default is 2 (LINUX Box).
+* `force_parent` Forced parent of the entity. Default is empty.
+* `cert` The X.509 certificate of the entity. Default is empty.
+* `privkey` The PKCS8 private key of the entity. Default is empty.
+* `enable` If true, the entity is enabled. Default is false. This must be set as true as last step of configuration.
+
+App entries are created by issuing mkdir in the `apps/` directory.
+
+Valid configuration options of the app entry are:
+
+* `id` binary override for id. Default is generated by parsing the name of the directory.
+* `prefix` binary override for prefix. Default is generated by parsing the name of the directory.
+* `enable` If true, the app entry is enabled. Default is false. This must be set as true as last step of configuration.
+
+All other not listed attributes are for debugging purposes only and may be removed at any time.
+
