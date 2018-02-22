@@ -17,6 +17,8 @@ One or more uNET nodes shows a status of "parent_to_be" or "child_to_be".
 
 Make sure that the VMs are all in "Bridged Adapter" AND that the NIC card chosen in the "Attached to" popup below is the same on all VMs.   There appears to be an error in the Bridged Adapter that blocks certain traffic otherwise.  TBD 
 
+***
+
 ```
 The topology / visibility of 3 or more nodes is confusing or inconsistent.
 ```
