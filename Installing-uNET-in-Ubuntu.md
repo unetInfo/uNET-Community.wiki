@@ -35,6 +35,9 @@ The Linux installation into the VM will take several minutes.  While that is occ
 
 Prior to installing uNET, we recommend the following optional steps to make the environment consistent with the ones here in the lab:
 
+Find the "Terminal" application using the widget in the top-left corner, launch it, and then choose "Lock To Launcher" so that's it's always handy.
+
+***
 
 Change the hostname (usually defaults to "template") to match your uNET name in two files:
 
