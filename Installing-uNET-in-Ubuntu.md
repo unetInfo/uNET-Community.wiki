@@ -32,7 +32,7 @@ If the Virtual Box Additions install fails with a "modprobe" failure then reboot
 sudo ./VBoxLinuxAdditions.run
 ```
 
-###### VirtualBox 5.2 NOTE:  With the update to 5.2, we've noticed that the mouse cursor can vanish intermittently when inside the VM.  If you choose "Save the Machine State" instead of "Power Down the Machine" from the menu when closing an instance, we find that this problems is resolved when the VM is relaunched.
+###### VirtualBox 5.2 NOTE:  With the update to 5.2, we've noticed that the mouse cursor can vanish intermittently when inside the VM.  Sometimes if you choose "Save the Machine State" instead of "Power Down the Machine" from the menu when closing an instance, we find that this problems is resolved when the VM is relaunched.  This problem is recurring and inconsistent -- we're hoping to find a permanent fix soon. (Andy 02.22.18)
 
 The Linux installation into the VM will take several minutes.  While that is occurring read through the rest of this document.
 
