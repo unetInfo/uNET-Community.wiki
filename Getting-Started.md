@@ -8,3 +8,7 @@ To get started, follow these installation instructions:
 For larger deployments, read here about requesting groups of uNET names from the uNET naming authority:
 
 [Entity Names](https://github.com/unetInfo/uNET-Community/wiki/Entity-Names)
+
+If you run into problems, look at:
+
+[Trouble shooting](https://github.com/unetInfo/uNET-Community/wiki/Entity-Names)
