@@ -11,4 +11,4 @@ For larger deployments, read here about requesting groups of uNET names from the
 
 If you run into problems, look at:
 
-[Trouble shooting](https://github.com/unetInfo/uNET-Community/wiki/Entity-Names)
+[Troubleshooting](https://github.com/unetInfo/uNET-Community/wiki/Troubleshooting)
