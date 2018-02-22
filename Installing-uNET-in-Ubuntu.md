@@ -27,6 +27,8 @@ If you're making clones of snapshots, make sure the master image has its Network
 
 We recommend installing the latest "Guest Additions" provided by VirtualBox, and then within the VirtualBox "Devices" menu, choosing the "Bidirectional" option under "Shared Clipboards".  This will allow you to copy commands from this installation wiki and then paste them (Shift+Ctrl+V) into the VirtualBox Terminal window for execution.
 
+###### VirtualBox 5.2 NOTE:  With the update to 5.2, we've noticed that the mouse cursor can vanish intermittently when inside the VM.  If you choose "Save the Machine State" instead of "Power Down the Machine" from the menu when closing an instance, we find that this problems is resolved when the VM is relaunched.
+
 The Linux installation into the VM will take several minutes.  While that is occurring read through the rest of this document.
 
 ## uNET Pre-Configuration
