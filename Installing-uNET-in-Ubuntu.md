@@ -109,6 +109,8 @@ Of course, there's not much you can do with only a single uNET node, so we sugge
 
 ## Testing
 
+Refer to the current [Release Notes](https://github.com/unetInfo/uNET-Community/wiki/uNET-for-Linux-Release-Notes) for features available for testing in the current build.
+
 _unetdrive_ is the main testing application.
 
 ```
