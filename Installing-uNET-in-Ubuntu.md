@@ -3,7 +3,7 @@
 
 ## Acquire a uNET Address
 
-First, you should request a new uNET address from Andy (andy@unet.technology).  It will likely be of the form:  _uNET-LAB.DTLA-somename_.  If you're eager to play around, you can use one of our generic lab names:
+First, you should request a new uNET address from Andy (andy@unet.technology).  It will likely be of the form:  _uNET-LAB.XYZ-somename_.  If you're eager to play around, you can use one of our generic lab names:
 
 * uNET-LAB.DTLA-marsha
 * uNET-LAB.DTLA-bob
