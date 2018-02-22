@@ -5,7 +5,11 @@
 I made a typo while using unet-provision!  Help!
 ```
 
-Sorry, at present this is unrecoverable.   We know this is unacceptable but it's early days, you're living on the edge.  
+Sorry, at present this is unrecoverable.  You have to start over again from a clean Linux kernel.   We know this is unacceptable but it's early days, you're living on the edge.  
+
+
+***
+
 
 ```
 One or more uNET nodes shows a status of "parent_to_be" or "child_to_be".
