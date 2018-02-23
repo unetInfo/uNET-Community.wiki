@@ -209,7 +209,7 @@ Displays version information about the kernel and about the lab tools. The "-v" 
 ***
 
 ```
-unet-ping <name>
+unet-ping <name> <payload [optional]>
 ```
 Will "ping" the named uNET node, and display roundtrip information. Note that <name> will autocomplete (hit TAB) using knowledge about the names of any visible uNET nodes.  
 
