@@ -106,7 +106,7 @@ unet-status -v
 
 Congratulations!
 
-At this point it's helpful to save a "snapshot" of the VM.   You can always return to this snapshot at while testing in order to begin with a set of consistent initial conditions.    When making multiple VMs, it's helpful to produce each one in isolation (no other VM instances running) so that this saved snapshot captures a state that contains no information about other network nodes.
+At this point it's helpful to save a "snapshot" of the VM.   You can always return to this snapshot while testing in order to begin with a set of consistent initial conditions.    When making multiple VMs, it's helpful to produce each one in isolation (no other VM instances running) so that this saved snapshot captures a state that contains no information about other network nodes.
 
 Of course, there's not much you can do with only a single uNET node, so we suggest you repeat this process, choosing a new name and being careful to use the same "Bridged Adapater" settings above, so you'll have two uNET nodes that can see each other.   You can then proceed to the "Testing" section below.
 
