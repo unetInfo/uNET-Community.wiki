@@ -5,7 +5,7 @@
 I made a typo while using unet-provision!  Help!
 ```
 
-This used to be unercoverable.  Now you can just try again.
+This used to be unrecoverable.  Now you can just try again.
 
 
 ***
