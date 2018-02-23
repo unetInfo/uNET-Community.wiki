@@ -12,7 +12,7 @@ First, you should request a new uNET address from Andy (andy@unet.technology).  
 
 Since these names are provisioned to multiple entities, however, be careful not to duplicate them within your testing environment, and don't use them in an environment with connection to the open internet.  
 
-This document [Entity Names](https://github.com/unetInfo/uNET-Linux-Lab/wiki/Entity-Names) has a list of pre-configured entities.  Please review it and follow those directions to get started.  For larger entities or for situations where you will be interacting with other groups please contact Andy (andy@unet.technology) for a formally assigned name.
+This document [Entity Names](https://github.com/unetInfo/uNET-Community/wiki/Entity-Names) has a list of pre-configured entities.  Please review it and follow those directions to get started.  For larger entities or for situations where you will be interacting with other groups please contact Andy (andy@unet.technology) for a formally assigned name.
 
 
 ## Virtual Box Settings
