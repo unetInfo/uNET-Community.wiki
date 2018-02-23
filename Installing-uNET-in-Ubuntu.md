@@ -50,6 +50,7 @@ Change the hostname (usually defaults to "template") to match your uNET name in 
 sudo vi /etc/hosts
 sudo vi /etc/hostname
 ```
+Note: if you're installing onto VirtualBox and you gave the VM a name during setup then you can skip this step.
 
 ***
 
