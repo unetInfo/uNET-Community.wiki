@@ -5,7 +5,7 @@
 I made a typo while using unet-provision!  Help!
 ```
 
-Sorry, at present this is unrecoverable.  You have to start over again from a clean Linux kernel.   We know this is unacceptable but it's early days, you're living on the edge.  
+This used to be unercoverable.  Now you can just try again.
 
 
 ***
