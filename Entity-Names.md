@@ -26,15 +26,18 @@ ___
 * uNET-LAB.DTLA-ford
 * uNET-LAB.DTLA-foreman
 * uNET-LAB.DTLA-marsha
-* uNET-LAB.DTLA-maxim
 * uNET-LAB.DTLA-nyssa
-* uNET-LAB.DTLA-rita
-* uNET-LAB.DTLA-sam
 
 TAKEN
 ___
-* uNET-LAB.DTLA-hitchcock
+(to Frank)
+* uNET-LAB.DTLA-maxim
 * uNET-LAB.DTLA-kubrik
+(to PY)
+* uNET-LAB.DTLA-rita
+* uNET-LAB.DTLA-sam
+(andy VMS)
+* uNET-LAB.DTLA-hitchcock
 * uNET-LAB.DTLA-lee
 * uNET-LAB.DTLA-malick
 * uNET-LAB.DTLA-frank
