@@ -199,7 +199,7 @@ unetdrive will open two-way socket communication between the machines. The first
 
 When two machines are connected in this way, you can initiate a load-test of the data connection, by typing "e" within either machine's running unetdrive instance. There are a variety of options you can adjust with respect to the size / speed / type / amount of data that will be driven. 
 
-
+Note that "uNET-LAB.broderick" in the example above will autocomplete (hit TAB) using network knowledge about the names of any visible uNET nodes.  
 
 There a some other useful scripts located in /usr/local/bin:
 
