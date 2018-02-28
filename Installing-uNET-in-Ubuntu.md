@@ -81,9 +81,9 @@ cd uNET
 
 Pull down the uNET installation files.
 ```
-wget tomandandy.com/unet-install.sh |& tee output
+wget tomandandy.com/unet-install.sh
 chmod a+x uNET-install.sh
-sudo ./unet-install.sh
+sudo ./unet-install.sh |& tee output
 ```
 
 This will install a number of files. You'll eventually be prompted to reboot in order to continue the installation. After the reboot, check the status of uNET using.
