@@ -17,6 +17,8 @@ This document [Entity Names](https://github.com/unetInfo/uNET-Community/wiki/Ent
 
 ## Virtual Box Settings
 
+###### This has been tested on VirtualBox version 5.2.8.  The "Guest Additions" and Oracle Extensions Pack have intermittently interfered with the uNET kernel build.  Be sure to note your version number when reporting issues to Andy
+
 If you're installing onto a Virtual Box VM, create and launch a new VM in the usual way.  16.04LTS is the recommended OS, but others may work. [Here's a link](https://www.ubuntu.com/download/desktop) to download the 16.04LTS.iso.    
 
 uNET itself has a very small footprint, but Ubuntu is a giant resource hog so we suggest configuring your VM to use 8gig of RAM and 20gig of disk space. 
