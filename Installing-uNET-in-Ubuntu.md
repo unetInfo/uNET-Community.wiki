@@ -18,6 +18,8 @@ uNET itself has a very small footprint, but Ubuntu is a giant resource hog so we
 
 Once Linux is installed you're ready to configure and launch the VM.   First, configure the network to enable multiple VMs within a single computer to communicate using uNET.  Under the _Machine->Settings->Network_ menu, choose "_Network-Bridged Adapter_".
 
+We recommend you create a snapshot at this stage, so that you can always return to this machine state if something goes wrong with the uNET installation.
+
 If you're making clones of snapshots, make sure the master image has its Network set to the default setting _Nat_.  Also choose the option to reinitialize the MAC Address of all network cards and perform a full clone.
 
 We recommend installing the latest "Guest Additions" provided by VirtualBox, and then within the VirtualBox "Devices" menu, choosing the "Bidirectional" option under "Shared Clipboards".  This will allow you to copy commands from this installation wiki and then paste them (Shift+Ctrl+V) into the VirtualBox Terminal window for execution.
