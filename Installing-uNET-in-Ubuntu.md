@@ -85,6 +85,10 @@ sudo ./unet-install.sh |& tee output
 
 This will install a number of files. You'll eventually be prompted to reboot in order to continue the installation. 
 
+```
+sudo reboot
+```
+
 During the reboot, you'll be presented with the Unix GRUB menu.  Use this to select the newly-installed uNET kernel.  It's likely there will be more than one version of the kernel available on your system.  To choose the new uNET kernel, look for the one with "yocto-standard" in it's title, probably under the 'Ubuntu Advanced Options' submenu.   See below for an example:
 
 
