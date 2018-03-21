@@ -163,6 +163,14 @@ unet-status -v
 
 Initially this will report the same thing as the first instance, but after 10 or 20 seconds, running that unet-status command will produce something like:
 
+-------------------------------------------------------------------------
+Kern bld: #95 SMP PREEMPT Sun Aug 13 09:55:33 PDT 2017 - LAB: (1.89)
+-------------------------------------------------------------------------
+Local: uNET-LAB.DTLA-marsha
+-------------------------------------------------------------------------
+       uNET-LAB.DTLA-foster
+            role: child
+-------------------------------------------------------------------------
 
 
 Similarly, on the first instance, unet-status will now report on the presence of the second instance. 
