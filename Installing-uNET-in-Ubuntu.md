@@ -111,7 +111,13 @@ You should see a log message indicating that uNET has been activated, and severa
 sudo unet-provision
 ```
 
-You'll be prompted for the uNET address you requested / chose earlier.  If there are no error msgs, you're all set.  Check the uNET status with: 
+You'll be prompted for the uNET address you requested / chose earlier.  If there are no error msgs, then reboot one more time:
+
+```
+sudo reboot
+```
+
+And after the reboot, check the uNET status with: 
 
 ```
 unet-status -v
@@ -119,11 +125,52 @@ unet-status -v
 
 Congratulations!
 
-At this point it's helpful to save a "snapshot" of the VM.   You can always return to this snapshot while testing in order to begin with a set of consistent initial conditions.    When making multiple VMs, it's helpful to produce each one in isolation (no other VM instances running) so that this saved snapshot captures a state that contains no information about other network nodes.
+At this point it's important to save a "snapshot" of the VM.   You can always return to this snapshot while testing in order to begin with a set of consistent initial conditions.    When making multiple VMs, it's helpful to produce each one in isolation (no other VM instances running) so that this saved snapshot captures a state that contains no information about other network nodes.
 
 Of course, there's not much you can do with only a single uNET node, so we suggest you repeat this process, choosing a new name and being careful to use the same "Bridged Adapater" settings above, so you'll have two uNET nodes that can see each other.   You can then proceed to the "Testing" section below.
 
 ## Testing
+
+To begin testing, you'll need two or more VM instances (or actual Linux boxes) each with a uNET kernel installed.  The first, simple test is to confirm that the two (or more) instances can "see" each other.   In uNET, this is called "visibility".
+
+## uNET Visibility
+
+Launch a single instance (or boot a single machine), in isolation (no other uNET devices connected).  Check its status:
+
+```
+unet-status -v
+```
+
+You should see something like this:
+
+```
+-------------------------------------------------------------------------
+Kern bld: #95 SMP PREEMPT Sun Aug 13 09:55:33 PDT 2017 - LAB: (1.89)
+-------------------------------------------------------------------------
+Local: uNET-LAB.DTLA-marsha
+-------------------------------------------------------------------------
+No connected entities.
+-------------------------------------------------------------------------
+No remote entities.
+-------------------------------------------------------------------------
+```
+
+Now launch another VM (or machine).  Remember that if you're using VMs it's important to launch them from the snapshot that you saved when the instance was in isolation.  For actual hardware devices this is of course irrelevant.  After booting up, check its status with: 
+
+```
+unet-status -v
+```
+
+Initially this will report the same thing as the first instance, but after 10 or 20 seconds, running that unet-status command will produce something like:
+
+
+
+Similarly, on the first instance, unet-status will now report on the presence of the second instance. 
+
+Troubleshooting: If the two instances don't "see" each other (as reported by uNET-status), make sure both have their Network Settings attached to the "Bridged Adapter".  If they still aren't connecting, contact Andy!
+
+
+## Encryption and Load Testing
 
 Refer to the current [Release Notes](https://github.com/unetInfo/uNET-Community/wiki/uNET-for-Linux-Release-Notes) for features available for testing in the current build.
 
