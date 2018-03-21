@@ -83,7 +83,16 @@ chmod a+x unet-install.sh
 sudo ./unet-install.sh |& tee output
 ```
 
-This will install a number of files. You'll eventually be prompted to reboot in order to continue the installation. After the reboot, check the status of uNET using.
+This will install a number of files. You'll eventually be prompted to reboot in order to continue the installation. During the reboot, you'll be presented with the Unix GRUB menu.  Use this to select the newly-installed uNET kernel.  It's likely there will be more than one version of the kernel available on your system.  To choose the new uNET kernel, look for the one with the string "yocto-standard" in it's title.   See below for an example:
+
+
+
+
+
+
+
+
+After the reboot, check the status of uNET using.
 
 ```
 dmesg | grep unet
