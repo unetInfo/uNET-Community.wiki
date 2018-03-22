@@ -197,6 +197,15 @@ When invoked with no arguments, unetdrive simply monitors the visible uNET netwo
 
 To test connectivity, typing 'p' (for 'ping') followed by the uNET address of another node on the network, will send a small data packet to the other node, which it will then return.   Each interface will flash briefly to indicate receipt of this packet.   Note that you needn't type the entire uNET address here, just enough characters (> 1) to differentiate it from any other nodes.
 
+## Virtual Box Snapshots and Time Travel Paradoxes
+
+When using Virtual Box VMs, it's possible (actually easy!) to produce anomalous network conditions which are often counterintuitive.  This is because the VM snapshots are, by definition, highly stateful.  They preserve lots of detailed information about the conditions of the network at the moment the snapshot is taken.   uNET networks are also stateful, so it's very easy to get the two systems into a disagreement about the nature of reality.  Note that this is only an issue when testing on VMs -- hardware devices don't have this ability to travel back in time and so are much easier to use.
+
+uNET is designed to handle devices suddenly disappearing / reappearing / spoofing / etc so it can be useful to take advantage of VMs in this way, but initially you should try to keep things simple.   As a general rule, only ever launch a VM from a restored snapshot taken when that VM was alone on the network (alone with respect to the Bridged Adapter).
+
+To make this easy, we're in the habit of always restoring to such a snapshot whenever we power down an instance, so it's ready to go the next time we need it.   Just check the box "Restore current snapshot" whenever you close in instance, and things will be much less confusing.
+
+![](http://www.tomandandy.com/images/uNET_VM_snap_example.png)
 
 ## Encryption and Load Testing
 
