@@ -177,7 +177,11 @@ Local: uNET-LAB.DTLA-marsha
 
 Similarly, on the first instance, unet-status will now report on the presence of the second instance. 
 
-Troubleshooting: If the two instances don't "see" each other (as reported by uNET-status), make sure both have their Network Settings attached to the "Bridged Adapter".  If they still aren't connecting, contact Andy!
+Troubleshooting: 
+
+If the two instances don't "see" each other (as reported by uNET-status), make sure both have their Network Settings attached to the "Bridged Adapter".  If they still aren't connecting, contact Andy!
+
+If either instance reports "no uNET" in response to "unet-status", it has probably booted using the wrong kernel instance.   Reboot and use the GRUB menu to choose the uNET-enabled kernel.
 
 ## Testing with unetdrive
 
@@ -264,7 +268,7 @@ will display status information about all visible uNET nodes, and their topology
     
         
     
-## Using unetdrive in Two-Way mode
+## Using unetdrive in Two-Way Mode
 
 You can also use unetdrive to test pushing data over the uNET network using standard linux sockets.   (See the helloworld project for some example code if you're interested in writing your own user space applications that use uNET).
 
