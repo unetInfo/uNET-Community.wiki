@@ -78,7 +78,7 @@ cd uNET
 
 Pull down the uNET installation files.
 ```
-wget tomandandy.com/unet-install.sh
+wget unet.technology/unet-install.sh
 chmod a+x unet-install.sh
 sudo ./unet-install.sh |& tee output
 ```
