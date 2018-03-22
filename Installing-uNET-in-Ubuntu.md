@@ -179,12 +179,26 @@ Similarly, on the first instance, unet-status will now report on the presence of
 
 Troubleshooting: If the two instances don't "see" each other (as reported by uNET-status), make sure both have their Network Settings attached to the "Bridged Adapter".  If they still aren't connecting, contact Andy!
 
+## Testing with unetdrive
+
+Instead of using "unet-status -v" you can simply run
+
+```
+unetdrive
+```
+
+Note that this command will "hang" in the terminal -- it presents a live interface, updated in realtime.  Typing 'q' will exit the unetdrive command-line interface.
+
+When invoked with no arguments, unetdrive simply monitors the visible uNET network.   As you boot up additional instances, you will see them appear on the this interface.
+
+To test connectivity, typing 'p' (for 'ping') followed by the uNET address of another node on the network, will send a small data packet to the other node, which it will then return.   Each interface will flash briefly to indicate receipt of this packet.   Note that you needn't type the entire uNET address here, just enough characters (> 1) to differentiate it from any other nodes.
+
 
 ## Encryption and Load Testing
 
-Refer to the current [Release Notes](https://github.com/unetInfo/uNET-Community/wiki/uNET-for-Linux-Release-Notes) for features available for testing in the current build.
+unetdrive has many more parameters and commands available designed to drive data across uNET connections and to gather statistical information about the performance of those connections.
 
-_unetdrive_ is the main testing application.
+Refer to the current [Release Notes](https://github.com/unetInfo/uNET-Community/wiki/uNET-for-Linux-Release-Notes) for features available for testing in the current build.
 
 ```
 sudo unetdrive -h
@@ -250,6 +264,7 @@ will display status information about all visible uNET nodes, and their topology
     
         
     
+## Using unetdrive in Two-Way mode
 
 You can also use unetdrive to test pushing data over the uNET network using standard linux sockets.   (See the helloworld project for some example code if you're interested in writing your own user space applications that use uNET).
 
@@ -265,11 +280,11 @@ on a machine with the uNET address _uNET-LAB.broderick_, and on some other machi
 unetdrive uNET-LAB.broderick
 ```
 
-unetdrive will open two-way socket communication between the machines. The first machine (_uNET-LAB.broderick_) is running in "server" mode, and the second is in "client" mode. You can "text chat" between them by typing.   
+unetdrive will open two-way socket communication between the machines. The first machine (_uNET-LAB.broderick_) is running in "server" mode, and the second is in "client" mode. You can "text chat" between them by simply typing at the live unetdrive prompts on either machine.   
 
-When two machines are connected in this way, you can initiate a load-test of the data connection, by typing "e" within either machine's running unetdrive instance. There are a variety of options you can adjust with respect to the size / speed / type / amount of data that will be driven. 
+When two machines are connected in this way, you can initiate a load-test of the data connection, by typing "e" at the prompt on either machine's running unetdrive instance. There are a variety of options you can adjust with respect to the size / speed / type / amount of data that will be driven. 
 
-Note that "uNET-LAB.broderick" in the example above will autocomplete (hit TAB) using network knowledge about the names of any visible uNET nodes.  
+Note that "uNET-LAB.broderick" in the example above will autocomplete (hit TAB after typing the first few characters) using network knowledge about the names of any visible uNET nodes.  
 
 There a some other useful scripts located in /usr/local/bin:
 
