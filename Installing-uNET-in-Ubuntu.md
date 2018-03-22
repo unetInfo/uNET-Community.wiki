@@ -177,11 +177,11 @@ Local: uNET-LAB.DTLA-marsha
 
 Similarly, on the first instance, unet-status will now report on the presence of the second instance. 
 
-Troubleshooting: 
+###### Troubleshooting: 
 
-If the two instances don't "see" each other (as reported by uNET-status), make sure both have their Network Settings attached to the "Bridged Adapter".  If they still aren't connecting, contact Andy!
+###### If the two instances don't "see" each other (as reported by uNET-status), make sure both have their Network Settings attached to the "Bridged Adapter".  If they still aren't connecting, contact Andy!
 
-If either instance reports "no uNET" in response to "unet-status", it has probably booted using the wrong kernel instance.   Reboot and use the GRUB menu to choose the uNET-enabled kernel.
+###### If either instance reports "no uNET" in response to "unet-status", it has probably booted using the wrong kernel instance.   Reboot and use the GRUB menu to choose the uNET-enabled kernel.
 
 ## Testing with unetdrive
 
