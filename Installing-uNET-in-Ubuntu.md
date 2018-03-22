@@ -199,7 +199,7 @@ To test connectivity, typing 'p' (for 'ping') followed by the uNET address of an
 
 ## Virtual Box Snapshots and Time Travel Paradoxes
 
-When using Virtual Box VMs, it's possible (actually easy!) to produce anomalous network conditions which are often counterintuitive.  This is because the VM snapshots are, by definition, highly stateful.  They preserve lots of detailed information about the conditions of the network at the moment the snapshot is taken.   uNET networks are also stateful, so it's very easy to get the two systems into a disagreement about the nature of reality.  Note that this is only an issue when testing on VMs -- hardware devices don't have this ability to travel back in time and so are much easier to use.
+When using Virtual Box VMs, it's possible (actually easy!) to produce anomalous network conditions which are counterintuitive.  This is because the VM snapshots are, by definition, highly stateful.  They preserve lots of detailed information about the conditions of the network at the moment the snapshot is taken.   uNET networks are also stateful, so it's very easy to get the two systems into a disagreement about the nature of reality.  Note that this is only an issue when testing on VMs -- hardware devices don't have this ability to travel back in time and so are much easier to use.
 
 uNET is designed to handle devices suddenly disappearing / reappearing / spoofing / etc so it can be useful to take advantage of VMs in this way, but initially you should try to keep things simple.   As a general rule, only ever launch a VM from a restored snapshot taken when that VM was alone on the network (alone with respect to the Bridged Adapter).
 
