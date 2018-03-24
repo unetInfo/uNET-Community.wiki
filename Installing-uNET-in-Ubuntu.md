@@ -197,6 +197,8 @@ When invoked with no arguments, unetdrive simply monitors the visible uNET netwo
 
 To test connectivity, typing 'p' (for 'ping') followed by the uNET address of another node on the network, will send a small data packet to the other node, which it will then return.   Each interface will flash briefly to indicate receipt of this packet.   Note that you needn't type the entire uNET address here, just enough characters (> 1) to differentiate it from any other nodes.
 
+If you're interested, now would be a good time to boot up Wireshark or any other network monitoring tools you like, to watch the uNET traffic running over the network.   You'll be able to observe the small, efficient packets, but of course you won't be able to read anything beyond the initial headers due to the layered encryption.
+
 ## Virtual Box Snapshots and Time Travel Paradoxes
 
 When using Virtual Box VMs, it's possible (actually easy!) to produce anomalous network conditions which are counterintuitive.  This is because the VM snapshots are, by definition, highly stateful.  They preserve lots of detailed information about the conditions of the network at the moment the snapshot is taken.   uNET networks are also stateful, so it's very easy to get the two systems into a disagreement about the nature of reality.  Note that this is only an issue when testing on VMs -- hardware devices don't have this ability to travel back in time and so are much easier to use.
