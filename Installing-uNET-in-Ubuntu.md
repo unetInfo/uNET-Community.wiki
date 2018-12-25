@@ -10,7 +10,7 @@ The document [Entity Names](https://github.com/unetInfo/uNET-Community/wiki/Enti
 
 ## Virtual Box Settings
 
-###### This has been tested on VirtualBox version 5.2.8.  The "Guest Additions" and Oracle Extensions Pack have intermittently interfered with the uNET kernel build.  Be sure to note your version number when reporting issues to Andy
+###### This has been tested on VirtualBox version 6.0.0 and version 5.2.8.  The "Guest Additions" and Oracle Extensions Pack have intermittently interfered with the uNET kernel build.  Be sure to note your version number when reporting issues to Andy
 
 If you're installing onto a Virtual Box VM, create and launch a new VM in the usual way.  16.04LTS is the recommended OS, but others may work. [Here's a link](https://www.ubuntu.com/download/desktop) to download the 16.04LTS.iso. We're using the 64-bit option.   
 
